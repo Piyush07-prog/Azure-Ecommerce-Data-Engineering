@@ -28,8 +28,8 @@ Source: https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
 - [x] Dataset extraction
 - [x] Dataset exploration
 - [x] Data profiling
-- [ ] Primary and foreign key validation
-- [ ] MySQL table creation
+- [x]  Primary and foreign key validation
+- [x] MySQL table creation
 - [ ] Data ingestion
 - [ ] Azure infrastructure
 - [ ] Full and incremental loading

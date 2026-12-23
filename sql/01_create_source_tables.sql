@@ -132,3 +132,4 @@ CREATE TABLE IF NOT EXISTS geolocation (
 );
 
 
+show TABLES

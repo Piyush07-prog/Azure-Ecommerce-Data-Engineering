@@ -28,7 +28,7 @@ Source: https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
 - [x] Dataset extraction
 - [x] Dataset exploration
 - [x] Data profiling
-- [x]  Primary and foreign key validation
+- [x] Primary and foreign key validation
 - [x] MySQL table creation
 - [ ] Data ingestion
 - [ ] Azure infrastructure
@@ -40,5 +40,5 @@ Source: https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
 - [ ] Power BI dashboard
 - [ ] Monitoring and CI/CD
 
-## Project Status
-In Progress — Phase 1: Source Database Setup.
+Phase 1 completed.
+Next Phase: Azure Cloud Infrastructure Setup.

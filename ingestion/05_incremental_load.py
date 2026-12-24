@@ -1,4 +1,5 @@
 import os
+import pyarrow as pa  
 import pandas as pd
 import mysql.connector
 import pyarrow.parquet as pq
@@ -42,6 +43,17 @@ records = cursor.fetchall()
 columns = cursor.column_names
 
 df = pd.DataFrame(records, columns=columns)
+df = pd.DataFrame(records, columns=columns)
+
+# Full Load ka original schema retrieve kar rahe hain
+orders_schema = pq.read_schema(
+    "data_lake/landing/orders.parquet"
+)
+
+# Timestamp columns ka datatype correct kar rahe hain
+for field in orders_schema:
+    if pa.types.is_timestamp(field.type):
+        df[field.name] = pd.to_datetime(df[field.name])
 
 if not df.empty:
 
@@ -53,7 +65,16 @@ if not df.empty:
         f"orders_{timestamp}.parquet"
     )
 
-    df.to_parquet(file, index=False)
+      # Explicit schema ke saath Arrow table create kar rahe hain
+    arrow_table = pa.Table.from_pandas(
+        df,
+        schema=orders_schema,
+        preserve_index=False,
+        safe=True
+    )
+
+    # Correct schema ke saath Parquet file save kar rahe hain
+    pq.write_table(arrow_table, file)
 
     # Saved records validate kar rahe hain
     saved_rows = pq.ParquetFile(file).metadata.num_rows

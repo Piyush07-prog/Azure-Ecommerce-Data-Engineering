@@ -42,3 +42,50 @@ Source: https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
 
 Phase 1 completed.
 Next Phase: Azure Cloud Infrastructure Setup.
+
+## Phase 2: Automated Data Ingestion
+
+- [x] Local Data Lake setup
+- [x] Python MySQL connectivity
+- [x] Automated Full Load
+- [x] Batch extraction
+- [x] Parquet storage
+- [x] Source-to-target reconciliation
+- [x] Watermark-based incremental loading
+- [x] Insert and update testing
+- [x] ETL pipeline
+- [x] Error handling and logging
+- [x] Failure and recovery testing
+
+Next Phase: Apache Spark, PySpark and Delta Lake.
+
+## Phase 3: PySpark and Bronze Layer
+
+- [x] Apache Spark and PySpark
+- [x] Databricks Free Edition
+- [x] Unity Catalog
+- [x] Delta Lake
+- [x] Bronze Layer implementation
+
+## Phase 4: Silver Layer
+
+- [x] Data cleaning and standardization
+- [x] NULL handling and deduplication
+- [x] PySpark joins
+- [x] Business transformations
+- [x] Silver Layer implementation
+
+## Phase 5: Incremental Delta Processing
+
+- [x] Window functions
+- [x] Schema alignment
+- [x] Delta MERGE and UPSERT
+- [x] Idempotency testing
+- [x] Delta Time Travel
+- [x] ACID concepts
+- [x] Change Data Feed
+- [x] Explicit PyArrow schema
+- [x] Bronze incremental history correction
+- [x] Silver synchronization
+
+Next Phase: Gold Layer and Dimensional Modeling.

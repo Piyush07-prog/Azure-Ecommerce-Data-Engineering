@@ -26,3 +26,10 @@ logs/
 
 # Temporary files ignore karna hai
 *.tmp
+
+
+# Generated Data Lake files ignore karna hai
+data_lake/
+
+# Database credentials ignore karne hain
+.env

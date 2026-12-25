@@ -1,35 +1,33 @@
-# Virtual environment GitHub par upload nahi karna hai
+# Virtual environments
 .venv/
+.venv_dbt/
 
-# Original CSV datasets ignore karna hai
+# Original datasets
 datasets/*.csv
 *.zip
 
-# Python cache files ignore karna hai
+# Python cache files
 __pycache__/
 *.pyc
 
-# Passwords aur sensitive credentials ignore karna hai
+# Sensitive credentials
 .env
 .env.*
 !.env.example
 secrets/
 profiles.yml
 
-# VS Code local settings ignore karna hai
+# VS Code local settings
 .vscode/
 
-# dbt generated files ignore karna hai
+# dbt generated files
 target/
 dbt_packages/
 logs/
+.user.yml
 
-# Temporary files ignore karna hai
+# Temporary files
 *.tmp
 
-
-# Generated Data Lake files ignore karna hai
+# Generated Data Lake files
 data_lake/
-
-# Database credentials ignore karne hain
-.env

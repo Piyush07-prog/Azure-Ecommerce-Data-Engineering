@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: snapshot_testing
+    database: ecommerce
+    schema: dbt_gold
+
+    tables:
+      - name: snapshot_customer_source

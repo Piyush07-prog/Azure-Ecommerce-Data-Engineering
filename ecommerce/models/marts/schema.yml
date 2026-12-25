@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: Customer dimension with deterministic surrogate keys.
+
+    columns:
+      - name: customer_key
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_products
+    columns:
+      - name: product_key
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_sellers
+    columns:
+      - name: seller_key
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fct_orders
+    description: Order-level financial and delivery information.
+
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_key
+
+      - name: date_key
+        data_tests:
+          - not_null

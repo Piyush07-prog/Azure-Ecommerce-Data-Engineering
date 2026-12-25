@@ -1,0 +1,13 @@
+snapshots:
+  - name: customer_snapshot
+
+    relation: source('snapshot_testing', 'snapshot_customer_source')
+
+    config:
+      schema: dbt_gold
+      unique_key: customer_id
+      strategy: check
+
+      check_cols:
+        - customer_city
+        - customer_state

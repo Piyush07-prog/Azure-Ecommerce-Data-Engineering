@@ -105,3 +105,29 @@ Next Phase: Gold Layer and Dimensional Modeling.
 - [x] Data Reconciliation and Validation
 
 Next Phase: dbt (Data Build Tool).
+
+
+## Phase 7: dbt Transformation Framework
+
+- [x] dbt Core and Databricks Integration
+- [x] OAuth Authentication
+- [x] Sources and Staging Models
+- [x] Intermediate and Mart Models
+- [x] Table and View Materializations
+- [x] Jinja and Custom Macros
+- [x] DRY Principle and SQL Refactoring
+- [x] Generic and Singular Data Tests
+- [x] Automated Data Quality Validation
+- [x] Incremental Models and Delta MERGE
+- [x] INSERT and UPDATE Testing
+- [x] Idempotency and Row-level Reconciliation
+- [x] Full Refresh Testing
+- [x] Snapshots - Check and Timestamp Strategies
+- [x] Automated SCD Type 2
+- [x] Documentation and Data Lineage
+
+### dbt Data Lineage
+
+![dbt Data Lineage](docs/dbt_lineage.png)
+
+Next Phase: Apache Airflow - Pipeline Orchestration.

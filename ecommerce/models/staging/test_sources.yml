@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: incremental_testing
+    database: ecommerce
+    schema: dbt_gold
+    tables:
+      - name: incremental_test_source

@@ -1,0 +1,9 @@
+snapshots:
+  - name: order_snapshot
+
+    relation: source('incremental_testing', 'incremental_test_source')
+
+    config:
+      unique_key: order_id
+      strategy: timestamp
+      updated_at: last_updated

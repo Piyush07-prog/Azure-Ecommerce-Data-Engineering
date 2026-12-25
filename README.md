@@ -89,3 +89,19 @@ Next Phase: Apache Spark, PySpark and Delta Lake.
 - [x] Silver synchronization
 
 Next Phase: Gold Layer and Dimensional Modeling.
+
+
+## Phase 6: Gold Layer and Data Warehousing
+
+- [x] Dimensional Modeling
+- [x] Fact and Dimension Tables
+- [x] Surrogate Keys
+- [x] Star Schema and Galaxy Schema
+- [x] SCD Type 1 and Type 2 demonstration
+- [x] Business KPIs and Analytical SQL
+- [x] Aggregation Tables and Data Marts
+- [x] CDF-based Incremental Fact Orders
+- [x] Checkpoint Management
+- [x] Data Reconciliation and Validation
+
+Next Phase: dbt (Data Build Tool).

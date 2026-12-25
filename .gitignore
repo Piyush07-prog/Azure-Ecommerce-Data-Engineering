@@ -31,3 +31,26 @@ logs/
 
 # Generated Data Lake files
 data_lake/
+# Airflow virtual environment
+.venv_airflow/
+
+# Airflow runtime files
+airflow_workspace/*
+!airflow_workspace/dags/
+
+# Additional security exclusions
+.databrickscfg
+.databricks/
+*.pem
+*.key
+*.sqlite
+*.sqlite3
+airflow.db
+airflow.cfg
+simple_auth_manager_passwords.json*
+webserver_config.py
+*.log
+
+# Include Airflow DAG source files
+!airflow_workspace/dags/
+!airflow_workspace/dags/*.py

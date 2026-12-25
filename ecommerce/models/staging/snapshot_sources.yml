@@ -2,7 +2,7 @@ version: 2
 
 sources:
   - name: snapshot_testing
-    database: ecommerce
+    database: "{{ target.catalog }}"
     schema: dbt_gold
 
     tables:

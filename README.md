@@ -25,25 +25,51 @@ An isolated test environment was successfully executed using Apache Airflow, Dat
 ## End-to-End Architecture
 
 ```mermaid
-flowchart TD
+flowchart LR
     A[Olist E-Commerce Dataset] --> B[MySQL Database]
     B --> C[Python ETL Ingestion]
     C --> D[Parquet Landing Files]
-    D --> E[Bronze Layer]
-    E --> F[Silver Layer]
-    F --> G[Gold Layer]
-    G --> H[Business KPIs and Aggregations]
-    F --> I[dbt Staging Models]
-    I --> J[dbt Intermediate Models]
-    J --> K[dbt Data Marts]
-    K --> L[Analytics and Reporting]
 
-    M[Apache Airflow] -. Orchestration .-> D
+    subgraph DB[Azure Databricks - PySpark and Delta Lake]
+        E[Bronze Layer] --> F[Silver Layer]
+        F --> G[Gold Layer]
+        G --> H[Business KPIs and Aggregations]
+    end
+
+    D --> E
+
+    subgraph DBT[dbt Transformation Framework]
+        I[Staging Models] --> J[Intermediate Models]
+        J --> K[Data Marts]
+        K --> T[Data Quality Tests]
+    end
+
+    F --> I
+
+    G --> P[Gold Layer CSV Export]
+    P --> Q[Power BI Galaxy Schema]
+    Q --> R[Interactive Business Analytics Dashboard]
+
+    M[Apache Airflow] -. Landing Validation .-> D
     M -. Job Trigger and Monitoring .-> E
     M -. dbt Execution .-> I
+
     N[Data Quality Validation] -.-> F
     N -.-> G
-    N -.-> K
+
+    classDef source fill:#475569,color:#fff
+    classDef bronze fill:#92400e,color:#fff
+    classDef silver fill:#64748b,color:#fff
+    classDef gold fill:#a16207,color:#fff
+    classDef analytics fill:#155e75,color:#fff
+    classDef orchestration fill:#0d9488,color:#fff
+
+    class A,B,C,D source
+    class E bronze
+    class F silver
+    class G,H gold
+    class P,Q,R analytics
+    class M orchestration
 ```
 
 ## Technology Stack
@@ -172,7 +198,7 @@ Apache Airflow orchestrates Databricks ETL execution and downstream dbt transfor
 ### Master Test DAG
 
 ```mermaid
-flowchart TD
+flowchart LR
     A[start_pipeline] --> B[validate_full_refresh]
     B --> C[validate_landing_files]
     C --> D[trigger_databricks_job]
@@ -343,3 +369,60 @@ GitHub: https://github.com/Piyush07-prog
 ### TaskFlow API and XCom
 
 ![TaskFlow XCom](docs/taskflow_xcom_pipeline-graph.png)
+
+---
+
+## Power BI Business Analytics Dashboard
+
+The Power BI dashboard provides an interactive executive overview of the Olist e-commerce business using exported Gold Layer data.
+
+### Executive Overview
+
+![Power BI Dashboard](docs/powerbi_dashboard.png)
+
+### Business KPIs
+
+| KPI | Value |
+|---|---:|
+| Total Product Sales | R$13.59 Million |
+| Total GMV | R$15.84 Million |
+| Orders With Items | 98,666 |
+| Total Freight | R$2.25 Million |
+| Total Items Sold | 112,650 |
+| Delivery Success Rate | 97.02% |
+
+### Analytical Features
+
+- Monthly product sales trends
+- Top 5 product categories by sales
+- Order status distribution
+- Top 5 customer states by sales
+- Delivery performance monitoring
+- Interactive year, month and customer state filters
+- Dynamic DAX measures
+
+### Galaxy Schema Data Model
+
+The Power BI semantic model consists of two fact tables and four dimension tables.
+
+**Fact Tables**
+- fact_sales
+- fact_orders
+
+**Dimension Tables**
+- dim_customers
+- dim_products
+- dim_sellers
+- dim_date
+
+The model uses six active one-to-many relationships with single-direction filtering.
+
+![Galaxy Schema](docs/powerbi_galaxy_schema.png)
+
+### Download Power BI Report
+
+[Download the Power BI PBIX File](powerbi/Olist_Ecommerce_Business_Analytics.pbix)
+
+The report uses imported Gold Layer data rather than a live Databricks connection.
+
+---

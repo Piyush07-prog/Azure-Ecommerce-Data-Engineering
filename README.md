@@ -426,3 +426,11 @@ The model uses six active one-to-many relationships with single-direction filter
 The report uses imported Gold Layer data rather than a live Databricks connection.
 
 ---
+
+## Project Presentation
+
+A comprehensive PowerPoint presentation covering the end-to-end data engineering architecture, ETL pipelines, Databricks, PySpark, Delta Lake, dbt, Apache Airflow and Power BI business analytics.
+
+[Download Project Presentation (.pptx)](Olist_Azure_Data_Engineering_Updated.pptx)
+
+---
